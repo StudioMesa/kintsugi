@@ -3258,3 +3258,16 @@ Only matches the rebuilt section; older sites are untouched.*/
     padding-right: var(--sqs-mobile-site-gutter) !important;
   }
 }
+/*Shapes on phones: undo the hero-circle page code on every other shape*/
+@media screen and (max-width: 767px) {
+  .sqs-shape-block-container[data-stretched-to-fill]:not([data-shape-name="circle"]) svg {
+    width: 100%!important;
+    height: 100%!important;
+  }
+  .page-section:not(:first-child) .sqs-shape-block-container:not([data-stretched-to-fill])[data-shape-name="circle"] svg {
+    width: auto!important;
+    height: 100%!important;
+    max-width: 100%!important;
+    aspect-ratio: 1;
+  }
+}
